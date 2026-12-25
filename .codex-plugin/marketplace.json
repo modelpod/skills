@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "name": "modelpod",
+  "display_name": "ModelPod Official Marketplace",
+  "publisher": {
+    "name": "ModelPod",
+    "url": "https://modelpod.ai",
+    "repository": "https://github.com/modelpod/skills"
+  },
+  "plugins": [
+    {
+      "id": "modelpod",
+      "name": "ModelPod Creative Studio",
+      "version": "1.0.0",
+      "description": "Generate AI images, 4K videos, 480p Draft-to-1080p renders, voiceovers, and talking avatars with saved characters and brand kits via ModelPod MCP.",
+      "homepage": "https://modelpod.ai",
+      "icon": "https://modelpod.ai/icon-512.png",
+      "categories": [
+        "creative",
+        "images",
+        "video",
+        "audio",
+        "marketing"
+      ],
+      "skills": [
+        {
+          "name": "ecommerce-product-video-ad",
+          "path": "skills/ecommerce-product-video-ad/SKILL.md"
+        },
+        {
+          "name": "product-listing-studio",
+          "path": "skills/product-listing-studio/SKILL.md"
+        },
+        {
+          "name": "ugc-talking-ad",
+          "path": "skills/ugc-talking-ad/SKILL.md"
+        },
+        {
+          "name": "consistent-character-series",
+          "path": "skills/consistent-character-series/SKILL.md"
+        },
+        {
+          "name": "draft-to-cinema-reel",
+          "path": "skills/draft-to-cinema-reel/SKILL.md"
+        },
+        {
+          "name": "multilingual-voiceover-storyboard",
+          "path": "skills/multilingual-voiceover-storyboard/SKILL.md"
+        },
+        {
+          "name": "transparent-ui-asset-pack",
+          "path": "skills/transparent-ui-asset-pack/SKILL.md"
+        },
+        {
+          "name": "brand-visual-identity-kit",
+          "path": "skills/brand-visual-identity-kit/SKILL.md"
+        },
+        {
+          "name": "product-launch-promo-reel",
+          "path": "skills/product-launch-promo-reel/SKILL.md"
+        },
+        {
+          "name": "modelpod",
+          "path": "skills/modelpod/SKILL.md"
+        }
+      ],
+      "mcp_servers": [
+        {
+          "name": "modelpod",
+          "transport": "streamable-http",
+          "url": "https://app.modelpod.ai/mcp",
+          "auth": {
+            "type": "oauth2",
+            "pkce": "S256",
+            "scopes": [
+              "profile",
+              "email"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

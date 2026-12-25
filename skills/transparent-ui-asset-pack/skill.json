@@ -1,0 +1,76 @@
+{
+  "slug": "transparent-ui-asset-pack",
+  "category": "developers",
+  "featured": true,
+  "order": 7,
+  "title": "Transparent UI & Game Asset Pack",
+  "tagline": "Generate native transparent RGBA PNG icons, app stickers, and decomposed design layers straight inside Cursor or Claude.",
+  "summary": "Stop fighting jagged white cutouts when shipping landing pages, SaaS empty states, or indie games. Uses Nano Banana 3 native RGBA transparency and Seedream 5.5 layer decomposition while locking style via your Brand Kit.",
+  "audience": "Indie Developers & Product Designers",
+  "mcpPromptName": "transparent_ui_asset_pack",
+  "mcpPromptTitle": "Transparent UI & Game Asset Pack",
+  "mcpPromptDescription": "Generate cohesive native transparent RGBA PNG icons, stickers, or game sprites—plus optional layer decomposition—aligned to your Brand Kit.",
+  "promptArguments": [
+    {
+      "name": "assets_list",
+      "description": "Icons or sprites to generate (e.g., 'rocket launch badge, shield security icon, cloud sync orb')",
+      "required": false
+    },
+    {
+      "name": "art_style",
+      "description": "Shared visual style (e.g., 'matte 3D clay minimal', 'crisp editorial flat vector', 'cozy pixel isometric')",
+      "required": false
+    }
+  ],
+  "tools": [
+    "get_brand_kit",
+    "estimate_credits",
+    "create_image",
+    "edit_image",
+    "search_assets"
+  ],
+  "recommendedModels": [
+    "nano-banana-3",
+    "seedream-5.5"
+  ],
+  "workflowSteps": [
+    {
+      "tool": "get_brand_kit",
+      "title": "Lock product palette & style rules",
+      "detail": "Pull your Brand Kit HEX colors and style guidelines so every icon looks built by one designer."
+    },
+    {
+      "tool": "create_image",
+      "title": "Render native RGBA PNGs",
+      "detail": "Set transparent=true on Nano Banana 3 to output clean alpha-channel assets with centered padding."
+    },
+    {
+      "tool": "edit_image",
+      "title": "Split complex art into layers",
+      "detail": "Optionally run layer_decomposition=true on Seedream 5.5 for parallax UI or Figma editing."
+    },
+    {
+      "tool": "search_assets",
+      "title": "Archive reusable asset IDs",
+      "detail": "Keep your entire icon set searchable by keyword across Cursor, Claude Code, and Web Studio."
+    }
+  ],
+  "costItems": [
+    { "rateId": "image_default", "qty": 3 },
+    { "rateId": "image_edit", "qty": 1 }
+  ],
+  "optionalUpgradeNote": "A 3-icon transparent RGBA pack plus 1 layer decomposition fits comfortably inside your 30 free trial credits.",
+  "starterPrompt": "Quote credits first. Run the Transparent UI & Game Asset Pack workflow: load my Brand Kit, lock a cohesive matte 3D minimal style with generous edge padding, and generate 3 native transparent RGBA PNG UI icons (speed lightning, shield security, global sync) via create_image(transparent=true).",
+  "coverImage": "/showcase/series/orbit-sm.webp",
+  "relatedGuidePath": "/workflows/transparent-png-assets-in-cursor",
+  "faqs": [
+    {
+      "q": "Are these truly transparent RGBA PNGs or white backgrounds?",
+      "a": "Passing transparent=true to create_image outputs genuine alpha-channel RGBA PNG files ready to drop straight into React, SwiftUI, Unity, or Figma."
+    },
+    {
+      "q": "Can I also split an existing illustration into foreground and background layers?",
+      "a": "Yes. Calling edit_image with layer_decomposition=true routes to Seedream 5.5 layer splitting so you can animate or edit elements independently."
+    }
+  ]
+}

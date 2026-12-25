@@ -1,0 +1,83 @@
+{
+  "slug": "multilingual-voiceover-storyboard",
+  "category": "creators",
+  "featured": false,
+  "order": 6,
+  "title": "Multilingual Storyboard & Voiceover",
+  "tagline": "Turn an outline into native-audio PixVerse V7 video beats, multi-language TTS narration, and verified STT subtitles.",
+  "summary": "Scale one creative concept across global Shorts, Reels, and TikTok channels. Pairs native-audio video beats with multilingual GPT-4o Mini TTS voiceovers and Whisper STT caption extraction in one pipeline.",
+  "audience": "Short-Form Creators & Global Channels",
+  "mcpPromptName": "multilingual_voiceover_storyboard",
+  "mcpPromptTitle": "Multilingual Storyboard & Voiceover",
+  "mcpPromptDescription": "Build a narrated short storyboard with native-audio video clips, multilingual TTS voiceovers, and Whisper STT subtitle transcripts.",
+  "promptArguments": [
+    {
+      "name": "topic",
+      "description": "Story topic or hook (e.g., '30-second craft espresso pour-over sensory story')",
+      "required": false
+    },
+    {
+      "name": "languages",
+      "description": "Target narration languages (e.g., 'English and Simplified Chinese')",
+      "required": false
+    },
+    {
+      "name": "duration_seconds",
+      "description": "Total target length (e.g., '15' or '30')",
+      "required": false
+    }
+  ],
+  "tools": [
+    "get_brand_kit",
+    "estimate_credits",
+    "create_video",
+    "generate_voiceover",
+    "check_job"
+  ],
+  "recommendedModels": [
+    "pixverse-v7",
+    "gpt-4o-mini-tts",
+    "whisper-1"
+  ],
+  "workflowSteps": [
+    {
+      "tool": "estimate_credits",
+      "title": "Script beats & quote bundle",
+      "detail": "Break the brief into timed beats and quote both video clips and multilingual TTS voiceovers upfront."
+    },
+    {
+      "tool": "create_video",
+      "title": "Render native-audio video beats",
+      "detail": "Generate synchronized visual & ambient audio scenes with PixVerse V7 or fast social video models."
+    },
+    {
+      "tool": "generate_voiceover",
+      "title": "Synthesize multilingual TTS dubs",
+      "detail": "Produce studio narration tracks in English, Chinese, Japanese, or other languages in parallel."
+    },
+    {
+      "tool": "generate_voiceover",
+      "title": "Extract verified STT subtitles",
+      "detail": "Run mode=\"stt\" on each voiceover asset to deliver clean, accurate caption scripts."
+    }
+  ],
+  "costItems": [
+    { "rateId": "video_value_5s", "qty": 1 },
+    { "rateId": "audio_tts", "qty": 2 }
+  ],
+  "optionalUpgradeNote": "Want narration & subtitles only? Two multilingual TTS voiceovers plus STT cost only a few credits—well within the 30 free trial credits.",
+  "starterPrompt": "Quote credits first. Run the Multilingual Storyboard & Voiceover workflow for a 15-second artisan coffee sensory reel: write a tight 2-beat storyboard, quote a 5-second PixVerse V7 native-audio clip plus English and Chinese TTS voiceovers, and transcribe verified subtitles once generated.",
+  "coverImage": "/showcase/coffee-ad.jpg",
+  "previewAudio": "/showcase/modelpod-fragrance-en.mp3",
+  "relatedGuidePath": "/workflows/voiceover-and-subtitles-in-claude",
+  "faqs": [
+    {
+      "q": "Can I generate voiceovers and subtitles without generating video?",
+      "a": "Yes. You can run generate_voiceover(mode=\"tts\") and mode=\"stt\" independently for podcasts, explainers, or existing video edits."
+    },
+    {
+      "q": "Does PixVerse V7 include synchronized sound?",
+      "a": "Yes. PixVerse V7 supports native synchronized audio alongside video generation, which pairs cleanly with your TTS narration track."
+    }
+  ]
+}

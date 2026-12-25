@@ -1,0 +1,81 @@
+{
+  "slug": "brand-visual-identity-kit",
+  "category": "developers",
+  "featured": true,
+  "order": 8,
+  "title": "Brand Kit & Launch Visual Pack",
+  "tagline": "Save your HEX palette, typography mood, and negative rules into a Brand Kit, then generate matching OG cards and launch posters.",
+  "summary": "Never paste your brand guidelines into chat twice. Persist your product's visual identity once with save_brand_kit, then generate cohesive Open Graph cards, Product Hunt banners, and social launch visuals across any AI client.",
+  "audience": "Founders, Indie Makers & Designers",
+  "mcpPromptName": "brand_visual_identity_kit",
+  "mcpPromptTitle": "Brand Kit & Launch Visual Pack",
+  "mcpPromptDescription": "Create and save a reusable ModelPod Brand Kit (colors, typography mood, negative rules) and generate a cohesive set of launch posters and OG visuals.",
+  "promptArguments": [
+    {
+      "name": "brand_name",
+      "description": "Product or brand name and one-line positioning",
+      "required": false
+    },
+    {
+      "name": "colors",
+      "description": "2–3 HEX brand colors (e.g., '#1F3A34, #F3EFE4, #D86A3A')",
+      "required": false
+    },
+    {
+      "name": "mood",
+      "description": "Visual mood (e.g., 'warm Swiss editorial print', 'dark technical minimalist')",
+      "required": false
+    }
+  ],
+  "tools": [
+    "get_brand_kit",
+    "save_brand_kit",
+    "estimate_credits",
+    "create_image",
+    "edit_image"
+  ],
+  "recommendedModels": [
+    "nano-banana-3",
+    "seedream-5.5"
+  ],
+  "workflowSteps": [
+    {
+      "tool": "save_brand_kit",
+      "title": "Persist Brand Kit rules",
+      "detail": "Store HEX palette, typography mood, logo asset_id, and negative rules once as your default Brand Kit."
+    },
+    {
+      "tool": "estimate_credits",
+      "title": "Quote 3-asset launch pack",
+      "detail": "Confirm exact credit cost for your OG card, social launch poster, and announcement hero."
+    },
+    {
+      "tool": "create_image",
+      "title": "Render on-brand launch set",
+      "detail": "Pass brand_kit_id into Nano Banana 3 so every format shares identical palette and art direction."
+    },
+    {
+      "tool": "edit_image",
+      "title": "Fine-tune without regenerating",
+      "detail": "Polish framing, lighting, or copy space directly on saved asset_ids using Seedream 5.5."
+    }
+  ],
+  "costItems": [
+    { "rateId": "image_default", "qty": 3 },
+    { "rateId": "image_edit", "qty": 1 }
+  ],
+  "optionalUpgradeNote": "Saving a Brand Kit is free (0 credits); generating a full 3-poster launch kit + 1 edit fits within the 30 free trial credits.",
+  "starterPrompt": "Quote credits first. Run the Brand Kit & Launch Visual Pack workflow: save my Brand Kit (deep pine #254239, warm paper #F4F1E8, terracotta #D86A3A; warm editorial print aesthetic; avoid neon gradients), then generate a matching 16:9 OG card and 4:5 social launch visual.",
+  "coverImage": "/showcase/brand-kit-showcase.jpg",
+  "relatedGuidePath": "/workflows/on-brand-social-visuals-in-claude",
+  "faqs": [
+    {
+      "q": "Does saving a Brand Kit consume credits?",
+      "a": "No. save_brand_kit and get_brand_kit cost 0 credits and persist across Claude, ChatGPT, Cursor, Claude Code, and your Web Studio."
+    },
+    {
+      "q": "Will my Brand Kit automatically apply to videos too?",
+      "a": "Yes. Passing brand_kit_id to create_video keeps color grading, mood, and negative rules aligned between your static visuals and motion clips."
+    }
+  ]
+}

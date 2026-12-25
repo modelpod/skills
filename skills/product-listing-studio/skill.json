@@ -1,0 +1,82 @@
+{
+  "slug": "product-listing-studio",
+  "category": "ecommerce",
+  "featured": true,
+  "order": 2,
+  "title": "Product Listing Photo Studio",
+  "tagline": "Generate a matching 4-shot SKU pack—studio hero, lifestyle, texture close-up, and promo banner—from one product card.",
+  "summary": "Eliminate mismatched listing galleries on Shopify, Amazon, and social commerce. Saves your SKU as a reusable ModelPod product card so every background swap and seasonal shoot keeps identical product geometry and brand tone.",
+  "audience": "E-Commerce & DTC Sellers",
+  "mcpPromptName": "product_listing_studio",
+  "mcpPromptTitle": "Product Listing Photo Studio",
+  "mcpPromptDescription": "Produce a cohesive 4-shot e-commerce listing gallery (hero, lifestyle, detail macro, promo banner) with saved SKU identity and Brand Kit consistency.",
+  "promptArguments": [
+    {
+      "name": "product",
+      "description": "SKU name, color, and material details (e.g., 'cream suede minimalist running sneaker')",
+      "required": false
+    },
+    {
+      "name": "marketplace",
+      "description": "Storefront target (e.g., 'Shopify 4:5', 'Amazon 1:1', 'Xiaohongshu 3:4')",
+      "required": false
+    },
+    {
+      "name": "scene_mood",
+      "description": "Desired aesthetic (e.g., 'warm architectural concrete', 'sunlit Scandinavian kitchen')",
+      "required": false
+    }
+  ],
+  "tools": [
+    "get_brand_kit",
+    "save_character",
+    "estimate_credits",
+    "edit_image",
+    "create_image",
+    "search_assets"
+  ],
+  "recommendedModels": [
+    "seedream-5.5",
+    "nano-banana-3"
+  ],
+  "workflowSteps": [
+    {
+      "tool": "save_character",
+      "title": "Save reusable SKU product card",
+      "detail": "Anchor your product reference photo so every listing angle preserves shape and finish."
+    },
+    {
+      "tool": "get_brand_kit",
+      "title": "Apply store lighting & palette",
+      "detail": "Pull brand colors and negative rules to keep all 4 shots visually cohesive."
+    },
+    {
+      "tool": "edit_image",
+      "title": "Render studio & lifestyle scenes",
+      "detail": "Swap backgrounds and staging with Seedream 5.5 for hero, lifestyle, and macro shots."
+    },
+    {
+      "tool": "create_image",
+      "title": "Compose promo banner with safe space",
+      "detail": "Generate an editorial promotional frame leaving clean space for headlines or pricing."
+    }
+  ],
+  "costItems": [
+    { "rateId": "image_default", "qty": 2 },
+    { "rateId": "image_edit", "qty": 2 }
+  ],
+  "optionalUpgradeNote": "A full 4-image SKU gallery typically fits inside your 30 free trial credits.",
+  "starterPrompt": "Quote credits first. Run the Product Listing Photo Studio workflow for my sneaker SKU: save it as a reusable product card, apply my Brand Kit, and produce a matching 4-shot pack (clean studio hero, urban sunlit lifestyle, suede texture close-up, and promo banner with headline space).",
+  "coverImage": "/showcase/product-sneaker.jpg",
+  "relatedGuidePath": "/workflows/animate-product-photos-in-chatgpt",
+  "faqs": [
+    {
+      "q": "Can I run a complete 4-shot listing pack on the 30 free trial credits?",
+      "a": "Yes. Standard image generation and edits cost only a few credits each, so a full 4-shot gallery normally fits comfortably within the 30 free trial credits."
+    },
+    {
+      "q": "How does saving the SKU as a Character help?",
+      "a": "ModelPod Characters store up to 10 reference assets per card—ideal not only for people and mascots, but also for physical products you shoot across multiple campaigns."
+    }
+  ]
+}

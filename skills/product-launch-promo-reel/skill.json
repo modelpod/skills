@@ -1,0 +1,86 @@
+{
+  "slug": "product-launch-promo-reel",
+  "category": "developers",
+  "featured": false,
+  "order": 9,
+  "title": "App & SaaS Launch Promo Reel",
+  "tagline": "Transform a product poster or UI frame into a kinetic launch teaser with 480p draft validation, 1080p video, and narration.",
+  "summary": "Ship a studio-grade launch video for Product Hunt, X, or your landing page hero without opening After Effects. Stages your keyframe with your Brand Kit, tests subtle motion at 480p, upgrades the approved cut, and adds studio voiceover.",
+  "audience": "Indie Developers, Founders & Designers",
+  "mcpPromptName": "product_launch_promo_reel",
+  "mcpPromptTitle": "App & SaaS Launch Promo Reel",
+  "mcpPromptDescription": "Stage a clean product keyframe, test launch teaser camera motion at 480p draft, promote approved takes to 1080p, and synthesize crisp founder narration.",
+  "promptArguments": [
+    {
+      "name": "product_pitch",
+      "description": "What your app or SaaS does in one sentence",
+      "required": false
+    },
+    {
+      "name": "aspect_ratio",
+      "description": "Target launch format (default: '16:9' for X / Product Hunt, or '9:16' for Reels)",
+      "required": false
+    },
+    {
+      "name": "language",
+      "description": "Narration language (default: match user prompt)",
+      "required": false
+    }
+  ],
+  "tools": [
+    "get_brand_kit",
+    "search_assets",
+    "edit_image",
+    "estimate_credits",
+    "create_video",
+    "promote_video_draft",
+    "generate_voiceover"
+  ],
+  "recommendedModels": [
+    "seedream-5.5",
+    "kling-4.5-preview",
+    "seedance-2.6",
+    "gpt-4o-mini-tts"
+  ],
+  "workflowSteps": [
+    {
+      "tool": "get_brand_kit",
+      "title": "Load Brand Kit & past hero assets",
+      "detail": "Pull brand colors and search saved hero visuals so launch motion matches your site."
+    },
+    {
+      "tool": "edit_image",
+      "title": "Stage crisp motion-ready keyframe",
+      "detail": "Frame your product visual or UI with editorial lighting and clean depth using Seedream 5.5."
+    },
+    {
+      "tool": "create_video",
+      "title": "Validate subtle motion at 480p",
+      "detail": "Quote and test slow dolly or light-sweep camera choreography with Kling 4.5 480p draft."
+    },
+    {
+      "tool": "generate_voiceover",
+      "title": "Promote to 1080p & record voiceover",
+      "detail": "Upgrade the winning cut via promote_video_draft and synthesize crisp launch narration."
+    }
+  ],
+  "costItems": [
+    { "rateId": "image_edit", "qty": 1 },
+    { "rateId": "video_draft_480p", "qty": 1 },
+    { "rateId": "audio_tts", "qty": 1 }
+  ],
+  "optionalUpgradeNote": "Base estimate covers keyframe staging + 480p draft + voiceover. Final 1080p upgrade via promote_video_draft is quoted separately after you approve motion.",
+  "starterPrompt": "Quote credits first. Run the App & SaaS Launch Promo Reel workflow: load my Brand Kit, stage a sleek minimalist 16:9 launch hero keyframe, generate a 5-second 480p draft with subtle slow dolly camera motion, pause for my approval before upgrading to 1080p, and draft a crisp 12-second launch voiceover.",
+  "coverImage": "/showcase/series/amber-sm.webp",
+  "relatedGuidePath": "/guides/seedance-2-6-in-claude-chatgpt",
+  "faqs": [
+    {
+      "q": "Can I animate an existing OG image or hero poster I created earlier?",
+      "a": "Yes. The skill calls search_assets first to locate your saved asset_id and passes it straight into edit_image or create_video."
+    },
+    {
+      "q": "Should I pick Kling 4.5 Draft or Seedance 2.6?",
+      "a": "Start with Kling 4.5 480p Draft to nail camera timing cheaply, then either promote that exact draft to 1080p or use Seedance 2.6 for flagship cinema shots."
+    }
+  ]
+}

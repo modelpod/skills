@@ -1,0 +1,85 @@
+{
+  "slug": "ecommerce-product-video-ad",
+  "category": "ecommerce",
+  "featured": true,
+  "order": 1,
+  "title": "Product Photo to Video Ad",
+  "tagline": "Turn one SKU photo into a staged hero keyframe, 480p motion draft, approved 1080p video ad, and voiceover.",
+  "summary": "Built for e-commerce and DTC teams launching paid social or storefront video ads. Keeps packaging faithful, validates camera motion with a low-cost 480p Kling 4.5 draft, and upgrades only approved takes to 1080p.",
+  "audience": "E-Commerce & DTC Sellers",
+  "mcpPromptName": "ecommerce_product_video_ad",
+  "mcpPromptTitle": "Product Photo to Video Ad",
+  "mcpPromptDescription": "Turn a product photo or SKU brief into an on-brand hero keyframe, 480p draft video test, approved 1080p final ad, and optional voiceover.",
+  "promptArguments": [
+    {
+      "name": "product",
+      "description": "Product name, material, and key selling point (e.g., 'matte amber glass perfume bottle with warm citrus notes')",
+      "required": false
+    },
+    {
+      "name": "platform",
+      "description": "Target channel and aspect ratio (e.g., 'TikTok 9:16', 'Instagram Reels 9:16', 'Amazon 16:9')",
+      "required": false
+    },
+    {
+      "name": "language",
+      "description": "Preferred copy and voiceover language (e.g., 'English', 'Chinese')",
+      "required": false
+    }
+  ],
+  "tools": [
+    "get_brand_kit",
+    "edit_image",
+    "estimate_credits",
+    "create_video",
+    "promote_video_draft",
+    "generate_voiceover"
+  ],
+  "recommendedModels": [
+    "seedream-5.5",
+    "kling-4.5-preview",
+    "gpt-4o-mini-tts"
+  ],
+  "workflowSteps": [
+    {
+      "tool": "get_brand_kit",
+      "title": "Load brand visual rules",
+      "detail": "Pull your saved brand palette, logo asset, and negative rules so every shot matches your store."
+    },
+    {
+      "tool": "edit_image",
+      "title": "Stage commercial hero frame",
+      "detail": "Place the product cleanly into a studio or lifestyle scene with Seedream 5.5 without warping labels."
+    },
+    {
+      "tool": "create_video",
+      "title": "Test motion at 480p Draft",
+      "detail": "Quote credits first and render a 5s Kling 4.5 480p draft to check lighting and camera movement."
+    },
+    {
+      "tool": "promote_video_draft",
+      "title": "Upgrade approved take to 1080p",
+      "detail": "Promote only the approved draft to final 1080p and optionally generate synchronized TTS voiceover."
+    }
+  ],
+  "costItems": [
+    { "rateId": "image_edit", "qty": 1 },
+    { "rateId": "video_draft_480p", "qty": 1 },
+    { "rateId": "audio_tts", "qty": 1 }
+  ],
+  "optionalUpgradeNote": "Quote covers hero edit + 5s 480p draft + voiceover. Upgrading the approved draft to 1080p via promote_video_draft is quoted separately before rendering.",
+  "starterPrompt": "Quote credits first. Run the Product Photo to Video Ad workflow for my product: load my Brand Kit, stage the product on sunlit warm stone for a 9:16 vertical ad, generate a 5-second 480p draft video to test camera motion, pause for my approval before upgrading to 1080p, and write a crisp 10-second voiceover script.",
+  "coverImage": "/showcase/modelpod-fragrance.webp",
+  "previewVideo": "/showcase/modelpod-fragrance.mp4",
+  "relatedGuidePath": "/workflows/product-video-ads-in-chatgpt",
+  "faqs": [
+    {
+      "q": "Why does this skill generate a 480p draft before 1080p?",
+      "a": "Camera motion and lighting take 1–3 iterations to nail. Validating motion with a 480p Kling 4.5 draft cuts wasted spend by roughly 60%, and promote_video_draft upgrades only the winning take."
+    },
+    {
+      "q": "Can I reuse an existing product shot I generated last week?",
+      "a": "Yes. The assistant searches your ModelPod Asset Library via search_assets and reuses the saved asset_id without asking you to re-upload."
+    }
+  ]
+}

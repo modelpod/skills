@@ -1,0 +1,75 @@
+{
+  "slug": "draft-to-cinema-reel",
+  "category": "creators",
+  "featured": true,
+  "order": 5,
+  "title": "480p Draft to 1080p Reel",
+  "tagline": "Iterate camera movement cheaply with 480p Kling 4.5 drafts, then promote only your winning take to crisp 1080p.",
+  "summary": "Stop burning full-HD credits on failed motion takes. This workflow enforces quote-first discipline, rapid 480p Kling 4.5 draft exploration (~60% cheaper to iterate), and deterministic promotion of the winning clip to 1080p.",
+  "audience": "Short-Form Video Creators & Filmmakers",
+  "mcpPromptName": "draft_to_cinema_reel",
+  "mcpPromptTitle": "480p Draft to 1080p Cinema Reel",
+  "mcpPromptDescription": "Test camera choreography and motion cheaply with 480p Kling 4.5 drafts, then promote only the approved clip to 1080p via promote_video_draft.",
+  "promptArguments": [
+    {
+      "name": "shot_idea",
+      "description": "Scene, subject, and camera motion (e.g., 'slow push-in on wind-swept coastal grass at golden hour')",
+      "required": false
+    },
+    {
+      "name": "aspect_ratio",
+      "description": "Video frame ratio (e.g., '9:16', '16:9')",
+      "required": false
+    }
+  ],
+  "tools": [
+    "search_assets",
+    "estimate_credits",
+    "create_video",
+    "check_job",
+    "promote_video_draft"
+  ],
+  "recommendedModels": [
+    "kling-4.5-preview",
+    "seedance-2.6"
+  ],
+  "workflowSteps": [
+    {
+      "tool": "estimate_credits",
+      "title": "Compare 480p draft vs 1080p cost",
+      "detail": "Preview exact credits for a 5-second 480p draft and the later 1080p upgrade before generating."
+    },
+    {
+      "tool": "create_video",
+      "title": "Render 480p motion draft",
+      "detail": "Use tier=\"draft\" on Kling 4.5 to test camera speed, composition, and physics at low cost."
+    },
+    {
+      "tool": "check_job",
+      "title": "Review & capture draft_job_id",
+      "detail": "Inspect the 480p preview in chat and iterate motion cues until you have a keeper."
+    },
+    {
+      "tool": "promote_video_draft",
+      "title": "Promote winning clip to 1080p",
+      "detail": "Upgrade only the approved draft_job_id into a crisp 1080p final asset."
+    }
+  ],
+  "costItems": [
+    { "rateId": "video_draft_480p", "qty": 1 }
+  ],
+  "optionalUpgradeNote": "Base estimate covers a 5s 480p draft test. Upgrading the winning draft to 1080p with promote_video_draft is quoted separately.",
+  "starterPrompt": "Quote credits first. Run the 480p Draft to 1080p Reel workflow: show me the live quote for a 5-second 480p Kling 4.5 draft vs 1080p upgrade, then generate a 480p draft of a cinematic slow dolly-in across golden coastal reeds in 16:9 and wait for my approval before upgrading.",
+  "coverImage": "/showcase/series/wind-sm.webp",
+  "relatedGuidePath": "/guides/kling-4-5-draft-preview-in-claude",
+  "faqs": [
+    {
+      "q": "Which model powers promote_video_draft?",
+      "a": "promote_video_draft works with completed 480p drafts created via create_video(tier=\"draft\"), which routes to Kling 4.5 Preview."
+    },
+    {
+      "q": "What happens if an upstream video render fails?",
+      "a": "ModelPod automatically refunds every deducted credit back to the exact original credit bucket (free, subscription, or paid)."
+    }
+  ]
+}

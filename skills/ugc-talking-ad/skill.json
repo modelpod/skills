@@ -1,0 +1,85 @@
+{
+  "slug": "ugc-talking-ad",
+  "category": "ecommerce",
+  "featured": true,
+  "order": 3,
+  "title": "UGC Talking Avatar Ad",
+  "tagline": "Create 1080p lip-synced spokesperson ads with a reusable presenter Character, TTS voice, and verified STT captions.",
+  "summary": "Launch direct-to-camera UGC hooks and multilingual ad variations in minutes. Lock a brand spokesperson in ModelPod Characters, render lip-synced 1080p talking-head clips with HeyGen Avatar 6, and transcribe captions automatically.",
+  "audience": "E-Commerce & Growth Marketers",
+  "mcpPromptName": "ugc_talking_ad",
+  "mcpPromptTitle": "UGC Talking Avatar Ad",
+  "mcpPromptDescription": "Produce a lip-synced 1080p UGC spokesperson video ad from a saved presenter Character and tight hook script, plus STT captions.",
+  "promptArguments": [
+    {
+      "name": "offer",
+      "description": "Product or offer to pitch (e.g., '30-second cold-brew concentrate with zero sugar')",
+      "required": false
+    },
+    {
+      "name": "duration_seconds",
+      "description": "Target video length in seconds (default: '10')",
+      "required": false
+    },
+    {
+      "name": "language",
+      "description": "Spoken language for voiceover and captions (e.g., 'English', 'Chinese', 'Spanish')",
+      "required": false
+    }
+  ],
+  "tools": [
+    "list_characters",
+    "create_image",
+    "save_character",
+    "estimate_credits",
+    "create_talking_avatar",
+    "generate_voiceover"
+  ],
+  "recommendedModels": [
+    "heygen-avatar-6",
+    "nano-banana-3",
+    "gpt-4o-mini-tts",
+    "whisper-1"
+  ],
+  "workflowSteps": [
+    {
+      "tool": "list_characters",
+      "title": "Pick or save a presenter",
+      "detail": "Reuse your saved spokesperson portrait and default voice, or generate and save a new presenter card."
+    },
+    {
+      "tool": "estimate_credits",
+      "title": "Lock script & quote cost",
+      "detail": "Tighten the Hook → Benefit → CTA script to target duration and preview exact credits before rendering."
+    },
+    {
+      "tool": "create_talking_avatar",
+      "title": "Render lip-synced 1080p video",
+      "detail": "Automatically chain TTS synthesis and lip-synced spokesperson animation with HeyGen Avatar 6."
+    },
+    {
+      "tool": "generate_voiceover",
+      "title": "Transcribe ready-to-post captions",
+      "detail": "Run Whisper STT on the voiceover track to return verified captions alongside the video asset ID."
+    }
+  ],
+  "costItems": [
+    { "rateId": "image_default", "qty": 1 },
+    { "rateId": "talking_avatar_10s", "qty": 1 },
+    { "rateId": "audio_tts", "qty": 1 }
+  ],
+  "optionalUpgradeNote": "If you already have a saved presenter Character, skip portrait generation and pay only for the talking avatar clip.",
+  "starterPrompt": "Quote credits first. Run the UGC Talking Avatar Ad workflow: check my saved Characters (or generate a natural daylight presenter portrait first), draft a punchy 10-second Hook-Benefit-CTA script for my product, render a lip-synced 1080p video with HeyGen Avatar 6 after I approve the quote, and transcribe the captions.",
+  "coverImage": "/showcase/talking-presenter.jpg",
+  "relatedGuidePath": "/workflows/ugc-talking-avatar-ads-in-claude",
+  "faqs": [
+    {
+      "q": "Can I keep the same spokesperson across 20 different ad hooks?",
+      "a": "Yes. Once saved via save_character, the same presenter portrait and default voice can be referenced across any conversation and any language."
+    },
+    {
+      "q": "Do I need to generate voiceover audio separately before calling create_talking_avatar?",
+      "a": "No. Passing a script directly to create_talking_avatar automatically generates the TTS track and synchronizes lip movement in one job."
+    }
+  ]
+}

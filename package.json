@@ -1,0 +1,43 @@
+{
+  "name": "@modelpod/skills",
+  "version": "1.0.0",
+  "description": "Official ModelPod MCP skills for Claude, ChatGPT, Cursor, Codex, and OpenClaw.",
+  "license": "MIT",
+  "homepage": "https://modelpod.ai",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/modelpod/skills.git"
+  },
+  "keywords": [
+    "modelpod",
+    "mcp",
+    "ai-video",
+    "ai-images",
+    "talking-avatar",
+    "voiceover",
+    "claude-skills",
+    "codex-plugin",
+    "openclaw"
+  ],
+  "files": [
+    "README.md",
+    "skills/",
+    ".codex-plugin/",
+    "scripts/build-skill-zip.sh"
+  ],
+  "skills": [
+    "skills/ecommerce-product-video-ad",
+    "skills/product-listing-studio",
+    "skills/ugc-talking-ad",
+    "skills/consistent-character-series",
+    "skills/draft-to-cinema-reel",
+    "skills/multilingual-voiceover-storyboard",
+    "skills/transparent-ui-asset-pack",
+    "skills/brand-visual-identity-kit",
+    "skills/product-launch-promo-reel",
+    "skills/modelpod"
+  ],
+  "scripts": {
+    "build:zip": "bash scripts/build-skill-zip.sh"
+  }
+}

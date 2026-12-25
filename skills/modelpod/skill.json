@@ -1,0 +1,82 @@
+{
+  "slug": "modelpod",
+  "category": "core",
+  "featured": false,
+  "order": 10,
+  "title": "ModelPod Studio Core",
+  "tagline": "Complete operating guide for all 14 ModelPod MCP tools, credit quotes, Brand Kits, Characters, and asset reuse.",
+  "summary": "The foundational all-in-one skill that teaches your AI assistant ModelPod's core rules: check Brand Kits and Characters first, estimate credits before expensive video renders, use 480p Draft-to-1080p promotion, poll async jobs cleanly, and reuse saved assets across chats.",
+  "audience": "All ModelPod Users",
+  "mcpPromptName": "modelpod_studio_core",
+  "mcpPromptTitle": "ModelPod Creative Studio Core",
+  "mcpPromptDescription": "Load the full ModelPod 14-tool creative studio operating playbook for any image, video, voiceover, or talking avatar project.",
+  "promptArguments": [
+    {
+      "name": "project_brief",
+      "description": "What you want to create (image, video, avatar, or voiceover)",
+      "required": false
+    },
+    {
+      "name": "budget_preference",
+      "description": "Budget preference such as 'draft-first' or 'cinema 1080p'",
+      "required": false
+    }
+  ],
+  "tools": [
+    "list_capabilities",
+    "get_brand_kit",
+    "list_characters",
+    "estimate_credits",
+    "create_image",
+    "create_video",
+    "check_job"
+  ],
+  "recommendedModels": [
+    "nano-banana-3",
+    "seedream-5.5",
+    "kling-4.5-preview",
+    "seedance-2.6",
+    "heygen-avatar-6",
+    "gpt-4o-mini-tts"
+  ],
+  "workflowSteps": [
+    {
+      "tool": "get_brand_kit",
+      "title": "Load studio memory",
+      "detail": "Check your default Brand Kit and saved Characters before generating anything."
+    },
+    {
+      "tool": "estimate_credits",
+      "title": "Quote before spending",
+      "detail": "Verify live credit pricing and balance before running video or talking avatar jobs."
+    },
+    {
+      "tool": "create_image",
+      "title": "Generate or iterate assets",
+      "detail": "Call the right Studio model for images, edits, 480p draft video, voiceovers, or avatars."
+    },
+    {
+      "tool": "check_job",
+      "title": "Poll & archive asset IDs",
+      "detail": "Poll async jobs to completion and record every saved asset_id for future chats."
+    }
+  ],
+  "costItems": [
+    { "rateId": "image_default", "qty": 2 },
+    { "rateId": "image_edit", "qty": 1 }
+  ],
+  "optionalUpgradeNote": "Fits within the 30 free trial credits for image and edit exploration; video drafts and 1080p upgrades are quoted separately.",
+  "starterPrompt": "Quote credits first. Check my ModelPod Brand Kit and Characters, show me the live capabilities relevant to my brief, and propose the most cost-effective step-by-step workflow before generating.",
+  "coverImage": "/showcase/series/wind-sm.webp",
+  "relatedGuidePath": "/guides/best-mcp-server-for-creative-teams",
+  "faqs": [
+    {
+      "q": "When should I use ModelPod Studio Core instead of a specialized skill?",
+      "a": "Use ModelPod Studio Core as your default baseline when you run ad-hoc mixed creative tasks across images, edits, video, and voiceovers, and layer specialized skills on top for repeatable production workflows."
+    },
+    {
+      "q": "Does ModelPod Studio Core work with both /mcp and /mcp/chatgpt?",
+      "a": "Yes. It follows ChatGPT zero-external-link compliance automatically when connected via /mcp/chatgpt while keeping all 14 tools active."
+    }
+  ]
+}

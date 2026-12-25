@@ -1,0 +1,83 @@
+{
+  "slug": "consistent-character-series",
+  "category": "creators",
+  "featured": true,
+  "order": 4,
+  "title": "Consistent Character Series",
+  "tagline": "Lock one recurring protagonist or mascot in ModelPod Characters and shoot multi-scene stills and Seedance 2.6 videos.",
+  "summary": "Solve face-drift in episodic reels, AI short dramas, and illustrated storybooks. Anchor your protagonist once with save_character, generate consistent multi-angle keyframes, and animate them with multi-reference video.",
+  "audience": "Short-Form Video Creators & Storytellers",
+  "mcpPromptName": "consistent_character_series",
+  "mcpPromptTitle": "Consistent Character Series",
+  "mcpPromptDescription": "Build a recurring protagonist with ModelPod Characters and produce consistent multi-shot keyframes and multi-reference videos across scenes.",
+  "promptArguments": [
+    {
+      "name": "character_concept",
+      "description": "Protagonist appearance, wardrobe, and vibe (or name of an already saved Character)",
+      "required": false
+    },
+    {
+      "name": "scenes",
+      "description": "2–3 scene beats to generate (e.g., 'rainy Tokyo alley, cozy ramen counter, rooftop sunrise')",
+      "required": false
+    },
+    {
+      "name": "aspect_ratio",
+      "description": "Target frame ratio (e.g., '9:16', '16:9', '4:5')",
+      "required": false
+    }
+  ],
+  "tools": [
+    "list_characters",
+    "create_image",
+    "save_character",
+    "estimate_credits",
+    "create_video",
+    "generate_voiceover"
+  ],
+  "recommendedModels": [
+    "nano-banana-3",
+    "seedance-2.6",
+    "kling-4.5-preview"
+  ],
+  "workflowSteps": [
+    {
+      "tool": "save_character",
+      "title": "Anchor character identity & voice",
+      "detail": "Generate or pick an anchor portrait and lock up to 10 reference assets plus a default voice."
+    },
+    {
+      "tool": "create_image",
+      "title": "Shoot multi-scene keyframes",
+      "detail": "Pass character_ids into Nano Banana 3 to render multiple camera angles and locations with the same face."
+    },
+    {
+      "tool": "estimate_credits",
+      "title": "Compare draft vs cinema quote",
+      "detail": "Quote 480p draft pacing tests versus flagship Seedance 2.6 multi-reference R2V before rendering."
+    },
+    {
+      "tool": "create_video",
+      "title": "Animate with R2V continuity",
+      "detail": "Pass both character_ids and keyframe asset_ids so motion preserves identity across every clip."
+    }
+  ],
+  "costItems": [
+    { "rateId": "image_default", "qty": 3 },
+    { "rateId": "video_cinema_5s", "qty": 1 }
+  ],
+  "optionalUpgradeNote": "You can generate the 3 consistent character keyframes first inside the 30 free trial credits before choosing which scene to animate.",
+  "starterPrompt": "Quote credits first. Run the Consistent Character Series workflow: check my saved Characters (or design a protagonist portrait and save it to Characters), generate 3 matching scene keyframes in 9:16 with the exact same character, and quote animating my favorite scene with Seedance 2.6.",
+  "coverImage": "/showcase/character-scene-1.jpg",
+  "relatedGuidePath": "/workflows/consistent-character-video-in-claude",
+  "faqs": [
+    {
+      "q": "How many reference photos can a Character card hold?",
+      "a": "Each ModelPod Character supports up to 10 reference assets plus a default voice, and persists across Claude, ChatGPT, Cursor, and your Web Studio."
+    },
+    {
+      "q": "Can I keep using the same character next month in a brand-new chat?",
+      "a": "Yes. Call list_characters in any new conversation and pass its character_id to create_image, create_video, or generate_voiceover."
+    }
+  ]
+}
